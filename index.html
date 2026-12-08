@@ -1092,7 +1092,7 @@
     <li><a href="#fonctionnalites">Fonctionnalités</a></li>
     <li><a href="#solution">À propos</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#waitlist" class="nav-cta">Rejoindre la waitlist</a></li>
+    <li><a href="#waitlist" class="nav-cta">Accès anticipé</a></li>
   </ul>
 </nav>
 
@@ -1333,16 +1333,9 @@
   <div class="section-inner">
     <div class="cta-label">Accès anticipé</div>
     <h2 class="cta-title">Tu veux progresser<br>ou continuer à <span>tirer au hasard</span>&nbsp;?</h2>
-    <p class="cta-desc">Rejoins la waitlist et sois parmi les premiers à utiliser OpMind. Accès bêta, tarif fondateur.</p>
+    <p class="cta-desc">L'accès anticipé ouvrira prochainement. Suis OpMind sur Instagram pour être prévenu.</p>
 
-    <form class="waitlist-form" id="waitlist-form" action="https://iqhbxzhpndaeivrzdzyy.supabase.co/functions/v1/waitlist-signup" method="POST">
-      <input type="email" name="email" class="waitlist-input" placeholder="ton@email.fr" required>
-      <button type="submit" class="waitlist-btn">Rejoindre</button>
-    </form>
-    <div class="form-success" id="form-success">
-      Inscription confirmée — on te contacte en priorité.
-    </div>
-    <p class="waitlist-note">Aucun spam. Désabonnement en un clic.</p>
+    <p class="waitlist-note">Les inscriptions ne sont pas encore ouvertes.</p>
   </div>
 </section>
 
@@ -1352,63 +1345,9 @@
   <div style="max-width:600px;margin:0 auto;text-align:center;">
     <div style="font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#7A0000;margin-bottom:16px;">Contact</div>
     <h2 style="font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.95;margin-bottom:16px;">Une question ?</h2>
-    <p style="font-size:15px;font-weight:300;color:#AAAAAA;margin-bottom:48px;line-height:1.7;">Partenariat, presse, accès bêta anticipé — écris-nous directement.</p>
-    <form id="contact-form" style="display:flex;flex-direction:column;gap:12px;text-align:left;">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <input type="text" id="cf-name" placeholder="Ton nom" required style="background:#141414;border:1px solid rgba(255,255,255,0.08);color:#fff;font-family:'Barlow',sans-serif;font-size:14px;padding:14px 20px;outline:none;width:100%;">
-        <input type="email" id="cf-email" placeholder="ton@email.fr" required style="background:#141414;border:1px solid rgba(255,255,255,0.08);color:#fff;font-family:'Barlow',sans-serif;font-size:14px;padding:14px 20px;outline:none;width:100%;">
-      </div>
-      <textarea id="cf-message" placeholder="Ton message..." required rows="5" style="background:#141414;border:1px solid rgba(255,255,255,0.08);color:#fff;font-family:'Barlow',sans-serif;font-size:14px;padding:14px 20px;outline:none;resize:vertical;width:100%;"></textarea>
-      <button type="submit" style="background:#7A0000;color:#fff;border:none;padding:14px 32px;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;align-self:flex-start;transition:background 0.2s;">Envoyer</button>
-    </form>
-    <div id="contact-success" style="display:none;background:rgba(122,0,0,0.1);border:1px solid rgba(122,0,0,0.3);padding:16px 24px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.08em;color:#fff;margin-top:16px;">
-      Message envoyé — on te répond rapidement.
-    </div>
-    <div id="contact-error" style="display:none;color:#ff4444;font-size:13px;margin-top:12px;"></div>
+    <p style="font-size:15px;font-weight:300;color:#AAAAAA;line-height:1.7;">Écris-nous à <a href="mailto:contact@opmind.fr" style="color:#fff;">contact@opmind.fr</a>.</p>
   </div>
 </section>
-
-<script>
-  const contactForm = document.getElementById('contact-form');
-  const contactSuccess = document.getElementById('contact-success');
-  const contactError = document.getElementById('contact-error');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = contactForm.querySelector('button');
-      btn.textContent = 'Envoi...';
-      btn.disabled = true;
-
-      try {
-        const res = await fetch('https://iqhbxzhpndaeivrzdzyy.supabase.co/functions/v1/contact-form', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: document.getElementById('cf-name').value,
-            email: document.getElementById('cf-email').value,
-            message: document.getElementById('cf-message').value,
-          })
-        });
-        const data = await res.json();
-        if (res.ok) {
-          contactForm.style.display = 'none';
-          contactSuccess.style.display = 'block';
-        } else {
-          contactError.textContent = "Erreur lors de l'envoi. Réessaie ou écris à contact@opmind.fr";
-          contactError.style.display = 'block';
-          btn.textContent = 'Envoyer';
-          btn.disabled = false;
-        }
-      } catch(err) {
-        contactError.textContent = "Erreur réseau. Écris directement à contact@opmind.fr";
-        contactError.style.display = 'block';
-        btn.textContent = 'Envoyer';
-        btn.disabled = false;
-      }
-    });
-  }
-</script>
 
 <!-- FOOTER -->
 <footer>
@@ -1419,9 +1358,8 @@
 
     <ul class="footer-links">
       <li><a href="#fonctionnalites">Fonctionnalités</a></li>
-      <li><a href="#waitlist">Waitlist</a></li>
+      <li><a href="#waitlist">Accès anticipé</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="/privacy.html">Confidentialité</a></li>
     </ul>
 
     <div class="footer-social">
@@ -1434,7 +1372,7 @@
     </div>
   </div>
   <div class="footer-copy">
-    © 2025 OpMind — Auto-entrepreneur, France. Tous droits réservés.
+    © 2026 OpMind. Tous droits réservés.
   </div>
 </footer>
 
